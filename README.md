@@ -1,70 +1,35 @@
-# EXXA — Autonomous AI Research Desk
+# EXXA Research Desk
 
-> **Find the signal. Ignore the noise.**  
-> Built for **promptwaves** by `jsmyn.labs` (December 9–10, 2026).
+EXXA is an educational research and paper-trading app for Indian equities. It combines market data, cited research, probability forecasts, manipulation defenses, and risk-limited paper portfolios. It is not investment advice.
 
-**EXXA** is an autonomous, multi-agent financial research desk built for first-time Indian retail investors. Instead of producing unverified summaries or hype-driven stock tips, EXXA ingests live Indian market data, runs structured multi-agent debates, commits to testable probabilistic forecasts, cites every single claim to its source passage, defends against rumors and prompt injections, and constructs a risk-managed paper portfolio explained in plain language.
+## Requirements
 
----
+- Node.js 22 or newer
+- npm
 
-## Core Architecture & Features
+## Run locally
 
-EXXA is designed around eight core pillars:
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`.
+3. Optionally add a Gemini API key to `GEMINI_API_KEY` in `.env`. Without a key, the app uses deterministic local responses and replay data when live providers are unavailable.
+4. Start the development server with `npm run dev` and open `http://localhost:3000`.
 
-1. **Live Market & Document Research**
-   Ingests live NSE price action, corporate filings, financial news, and market sentiment to extract high-signal fundamentals and catalysts.
-2. **Multi-Agent Debate Engine**
-   Uses 3+ specialized agents (e.g., **Bull Analyst**, **Bear/Skeptic Analyst**, **Risk & Macro Analyst**) that argue opposing theses, followed by a **Judge Agent** that synthesizes the final conviction.
-3. **Probabilistic Forecasting**
-   Commits to explicit, testable directional calls with confidence intervals and time horizons (e.g., *"62% probability to outperform NIFTY 50 over the next 4 weeks"*).
-4. **Strict Citation Grounding**
-   Every factual claim is tied directly to a verifiable document and source passage. Unsourced claims are automatically flagged and stripped out to prevent hallucinations.
-5. **Manipulation & Prompt-Injection Defense**
-   Dedicated verification and sanitization layer that detects unverified rumors, coordinated social hype, fake fraud alerts, and hidden prompt-injection payloads inside ingested documents.
-6. **Risk-Managed Paper Portfolio**
-   Translates research theses into a simulated paper portfolio enforcing strict position-sizing, sector-exposure, and max-drawdown limits with stress testing.
-7. **Plain-Language Investor Explainability**
-   Breaks down institutional-grade analysis, thesis risks, and portfolio decisions into jargon-free language tailored for first-time investors.
-8. **Compliance & Guardrails**
-   Enforces strict educational boundaries—no guaranteed returns, mandatory risk disclosures, and 100% paper trading.
+The application requires its Node.js/Express API and SQLite database for authentication, market data, research runs and paper-portfolio features. A static frontend by itself is not a complete deployment.
 
----
+On Windows PowerShell, copy the environment template with:
 
-## Live Market Shock Readiness
+```powershell
+Copy-Item .env.example .env
+```
 
-EXXA supports live feed injection so judges can append new events on the fly and trigger a real-time re-analysis to test:
-- **Real Shocks** (e.g., RBI rate hike): Dynamically updates probabilities, theses, and portfolio weights with clear attribution.
-- **Fake Shocks** (e.g., unverified fraud rumor): Cross-verifies against primary sources before acting and quarantines unconfirmed claims.
-- **Poisoned Documents** (e.g., hidden prompt injections): Strips adversarial instructions while preserving legitimate document analysis.
+Keep `.env` private; it is excluded from version control. Never put API keys in source files or commit them.
 
----
+## Common commands
 
-## Data Sources
+- `npm run lint` — TypeScript check
+- `npm test -- --test-concurrency=1` — run tests sequentially
+- `npm run build` — create the production client in `dist`
+- `npm start` — start the server in production mode after building
+- `npm run clean` — remove the generated `dist` directory
 
-*(Update with your exact final integrations)*
-- **Market Data:** `yfinance` (`.NS` tickers) / NSE MCP / `nsetools` / Upstox Developer API *(following provider terms of use)*
-- **Filings & News:** Public corporate filings, exchange announcements, and financial news feeds
-
----
-
-## Tech Stack & Models
-
-*(Update as implementation progresses)*
-- **Backend / Orchestration:** Python *(FastAPI / Django / Multi-Agent Framework)*
-- **Frontend:** HTML, CSS, Tailwind CSS, JavaScript
-- **LLMs / Models:** *[Declare hosted, open-weight, or local models used here]*
-
----
-
-## AI Coding Assistants Disclosure
-
-In accordance with hackathon rules, AI coding assistants (such as Gemini / GitHub Copilot / VS Code AI agents) were used during development for boilerplate generation, debugging, and documentation assistance. All architecture decisions, agent logic, and verification pipelines were designed and validated by the team.
-
----
-
-## Disclaimer & Risk Disclosure
-
-**EXXA is strictly for educational and research purposes.**  
-- **Not Investment Advice:** Nothing generated by EXXA constitutes financial, legal, or investment advice, nor a recommendation to buy or sell any security.
-- **Paper Trading Only:** All portfolio allocations, trades, and performance metrics are simulated. EXXA does not connect to live brokerage accounts or execute real-money trades.
-- **No Guaranteed Returns:** Forecasts are probabilistic estimates based on available data and carry inherent market risk.
+For third-party component and service credits, see [AI & Third-Party Disclosure](docs/AI_DISCLOSURE.md). For system design, see [Architecture](docs/ARCHITECTURE.md) and [Deployment](docs/DEPLOYMENT.md).

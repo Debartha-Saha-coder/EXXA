@@ -1,0 +1,129 @@
+/* ==========================================================================
+   EXXA Design Tokens v2 ("Midnight Ink" Dark / "Frosted Ice" Light)
+   ========================================================================== */
+
+:root {
+  /* Light Theme — Frosted Ice */
+  --bg-0: #f4f7fc;
+  --bg-1: #ffffff;
+  --bg-2: #eaf0fa;
+
+  --surface-1: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.86);
+  --surface-3: rgba(255, 255, 255, 0.96);
+
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.16);
+
+  /* Accent Tokens — Blue for light & meaning */
+  --accent-1: #2563eb;
+  --accent-2: #4f46e5;
+  --accent-3: #7c3aed;
+  --accent-grad: linear-gradient(135deg, #3b82f6 0%, #4f6bff 55%, #7c3aed 100%);
+  --focus: #2563eb;
+
+  /* Ink / Text */
+  --tx-1: #0c1222;
+  --tx-2: #3b4761;
+  --tx-3: #5b6985;
+
+  /* Semantic Finance Tokens */
+  --bull: #059669;
+  --bear: #e11d48;
+  --warn: #b45309;
+  --info: #2563eb;
+
+  /* Legacy alias bridge for Tailwind / utility consumers */
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: var(--accent-1);
+  --blue-500: var(--accent-2);
+  --blue-600: #1d4ed8;
+  --glass-bg: var(--surface-1);
+  --glass-strong: var(--surface-2);
+  --glass-border: var(--line);
+  --glass-hi: rgba(255, 255, 255, 0.85);
+  --glass-blur: blur(20px) saturate(150%);
+  --scrollbar-thumb: rgba(79, 70, 229, 0.58);
+  --shadow-1: inset 0 1px 0 var(--glass-hi), 0 18px 44px -24px rgba(15, 23, 42, 0.14);
+  --glow: 0 0 0 1px rgba(79, 107, 255, 0.3), 0 0 24px rgba(79, 107, 255, 0.16);
+
+  /* Layout & Ratio Tokens */
+  --topbar-h: 64px;
+  --rail-gap: 24px;
+  --ratio-card: 16 / 10;
+  --ratio-chart: 16 / 9;
+  --ratio-tile: 4 / 3;
+  --ratio-square: 1 / 1;
+
+  /* Radii & Spacing */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  /* Z-index Hierarchy Scale */
+  --z-bg: 0;
+  --z-orb: 5;
+  --z-content: 10;
+  --z-sticky: 40;
+  --z-nav: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  /* Dark Theme — Midnight Ink */
+  --bg-0: #05070d;
+  --bg-1: #080b14;
+  --bg-2: #0d1220;
+
+  --surface-1: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --surface-3: rgba(255, 255, 255, 0.09);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --accent-1: #6ea8ff;
+  --accent-2: #4f6bff;
+  --accent-3: #8b7bff;
+  --accent-grad: linear-gradient(135deg, #7fb2ff 0%, #4f6bff 55%, #8b7bff 100%);
+  --focus: #9cc4ff;
+
+  --tx-1: #f5f8ff;
+  --tx-2: #b0bad1;
+  --tx-3: #8591ab;
+
+  --bull: #34d399;
+  --bear: #fb7185;
+  --warn: #fbbf24;
+  --info: #6ea8ff;
+
+  --blue-200: #b8d3ff;
+  --blue-300: #9cc4ff;
+  --blue-400: var(--accent-1);
+  --blue-500: var(--accent-2);
+  --blue-600: #3d56e6;
+  --glass-bg: var(--surface-1);
+  --glass-strong: rgba(13, 18, 32, 0.84);
+  --glass-border: var(--line);
+  --glass-hi: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(22px) saturate(160%);
+  --scrollbar-thumb: rgba(110, 168, 255, 0.54);
+  --shadow-1: inset 0 1px 0 var(--glass-hi), 0 24px 60px -24px rgba(5, 7, 13, 0.88);
+  --glow: 0 0 0 1px rgba(110, 168, 255, 0.34), 0 0 28px rgba(79, 107, 255, 0.28);
+}

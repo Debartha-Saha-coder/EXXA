@@ -1,0 +1,278 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./client/styles/tokens.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-exxa-bg-0: var(--bg-0);
+  --color-exxa-bg-1: var(--bg-1);
+  --color-exxa-bg-2: var(--bg-2);
+  --color-exxa-bull: var(--bull);
+  --color-exxa-bear: var(--bear);
+  --color-exxa-warn: var(--warn);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-0);
+  color: var(--tx-1);
+  scroll-padding-top: calc(var(--topbar-h) + 16px);
+  overflow-x: clip;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
+body {
+  background-color: var(--bg-0);
+  color: var(--tx-1);
+  font-size: clamp(0.95rem, 0.9rem + 0.16vw, 1.025rem);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+:where(h1, h2, h3, h4, .font-display):not(.truncate) {
+  text-wrap: balance;
+}
+
+p:not(.truncate) {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  padding-top: calc(var(--topbar-h) + 28px);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+.exxa-ratio-card { aspect-ratio: var(--ratio-card); }
+.exxa-ratio-chart { aspect-ratio: var(--ratio-chart); }
+.exxa-ratio-tile { aspect-ratio: var(--ratio-tile); }
+.exxa-ratio-square { aspect-ratio: var(--ratio-square); }
+
+.exxa-card-grid {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+
+.exxa-ticker-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+
+/* Neutral Frosted Glass Surface */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  min-width: 0;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(110, 168, 255, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.glass:hover::before {
+  opacity: 1;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.02) 40%,
+    transparent
+  );
+  -webkit-mask: linear-gradient(#0c1222 0 0) content-box, linear-gradient(#0c1222 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Solid translucent panel for overlays near WebGL */
+.glass-solid {
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* Static CSS Ambient Backdrop (used on mobile, reduced-motion, and beneath WebGL Aurora) */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-static {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1100px 680px at 50% -12%, rgba(79, 107, 255, 0.18) 0%, transparent 62%),
+    radial-gradient(840px 540px at 86% 24%, rgba(139, 123, 255, 0.12) 0%, transparent 58%),
+    radial-gradient(720px 500px at 12% 72%, rgba(110, 168, 255, 0.10) 0%, transparent 58%),
+    var(--bg-0);
+}
+
+.dark .aurora-static {
+  background:
+    radial-gradient(1100px 700px at 50% -10%, rgba(79, 107, 255, 0.24) 0%, transparent 62%),
+    radial-gradient(820px 560px at 84% 22%, rgba(139, 123, 255, 0.16) 0%, transparent 58%),
+    radial-gradient(720px 500px at 14% 78%, rgba(110, 168, 255, 0.12) 0%, transparent 58%),
+    var(--bg-0);
+}
+
+/* Animated gradient underline for footer credit */
+.exxa-credit-link {
+  position: relative;
+  display: inline-block;
+}
+.exxa-credit-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent-grad);
+  background-size: 200% 100%;
+  animation: exxa-shimmer 4s linear infinite;
+}
+
+@keyframes exxa-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes exxa-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(var(--marquee-shift, 0px)); }
+}
+
+.exxa-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: exxa-marquee 38s linear infinite;
+}
+
+.exxa-marquee:hover .exxa-marquee-track,
+.exxa-marquee:focus-within .exxa-marquee-track {
+  animation-play-state: paused;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--bg-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass, .glass-solid {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .glass, .glass-solid {
+    background: #ffffff !important;
+    color: #0c1222 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
